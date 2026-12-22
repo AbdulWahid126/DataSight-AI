@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-fira-sans), "Fira Sans", system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), "Fira Code", ui-monospace, monospace;
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-accent: var(--ds-accent);
+  --color-accent-hover: var(--ds-accent-hover);
+  --color-amber-highlight: var(--ds-amber);
+  --color-dark-bg: var(--ds-bg);
+  --color-dark-card: var(--ds-surface);
+  --color-dark-border: var(--ds-border);
+  --shadow-glass: 0 12px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Semantic Design Tokens (ui-ux-pro-max Data-Dense + Dark OLED + Light Parity)
+   ========================================================================== */
+:root,
+html.dark {
+  color-scheme: dark;
+  --ds-bg: #060a14;
+  --ds-bg-subtle: #0a1020;
+  --ds-surface: #0d1424;
+  --ds-surface-raised: #131c31;
+  --ds-surface-glass: rgba(13, 20, 36, 0.78);
+  --ds-nav-glass: rgba(6, 10, 20, 0.78);
+  --ds-border: rgba(148, 163, 184, 0.14);
+  --ds-border-strong: rgba(148, 163, 184, 0.24);
+  --ds-text: #f1f5f9;
+  --ds-text-secondary: #cbd5e1;
+  --ds-text-muted: #94a3b8;
+  --ds-primary: #3b82f6;
+  --ds-primary-hover: #2563eb;
+  --ds-accent: #06b6d4;
+  --ds-accent-hover: #0891b2;
+  --ds-amber: #f59e0b;
+  --ds-grid-line: rgba(59, 130, 246, 0.06);
+  --ds-ring: #3b82f6;
+}
+
+html.light {
+  color-scheme: light;
+  --ds-bg: #f4f7fb;
+  --ds-bg-subtle: #eaf0f8;
+  --ds-surface: #ffffff;
+  --ds-surface-raised: #f8fafc;
+  --ds-surface-glass: rgba(255, 255, 255, 0.9);
+  --ds-nav-glass: rgba(244, 247, 251, 0.88);
+  --ds-border: #dbe4f0;
+  --ds-border-strong: #c4d1e2;
+  --ds-text: #0f172a;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #475569;
+  --ds-primary: #1e40af;
+  --ds-primary-hover: #1e3a8a;
+  --ds-accent: #0284c7;
+  --ds-accent-hover: #0369a1;
+  --ds-amber: #d97706;
+  --ds-grid-line: rgba(30, 64, 175, 0.05);
+  --ds-ring: #1e40af;
+}
+
+/* ==========================================================================
+   Base & Accessibility (WCAG 2.2 Focus Not Obscured + Focus Visible)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--font-fira-sans), "Fira Sans", system-ui, sans-serif;
+  background-image:
+    linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+}
+
+button,
+a,
+[role="tab"],
+label {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-ring);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* ==========================================================================
+   Surfaces & Visual Hierarchy
+   ========================================================================== */
+.glass-nav {
+  background: var(--ds-nav-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--ds-border);
+}
+
+.glass-card {
+  background: var(--ds-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ds-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+html.light .glass-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 24px -16px rgba(30, 58, 138, 0.14);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -20px rgba(59, 130, 246, 0.28);
+}
+
+html.light .glass-card-hover:hover {
+  border-color: rgba(30, 64, 175, 0.35);
+  box-shadow: 0 16px 32px -18px rgba(30, 64, 175, 0.2);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(110deg, #60a5fa 0%, #22d3ee 55%, #f59e0b 100%);
+}
+
+html.light .text-gradient {
+  background-image: linear-gradient(110deg, #1e40af 0%, #0284c7 60%, #d97706 100%);
+}
+
+.shadow-primary-glow {
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2), 0 10px 30px -8px rgba(59, 130, 246, 0.45);
+}
+
+.bento-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at 50% -10%,
+    rgba(59, 130, 246, 0.12),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ds-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ds-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-primary);
+}
+
+/* ==========================================================================
+   Motion (with strict prefers-reduced-motion support)
+   ========================================================================== */
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22); }
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+@keyframes toastProgress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+@keyframes emptyPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes borderBeamMove {
+  100% { offset-distance: 100%; }
+}
+
+@keyframes gridCellPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes shimmerSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes beamFlow {
+  0% { stroke-dashoffset: 325; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.border-beam-runner {
+  animation: borderBeamMove 10s linear infinite;
+}
+
+.grid-cell-pulse {
+  opacity: 0;
+  animation: gridCellPulse 4.5s ease-in-out infinite;
+}
+
+.shimmer-spin {
+  animation: shimmerSpin 3.6s linear infinite;
+}
+
+.beam-flow {
+  animation: beamFlow 2.6s linear infinite;
+}
+
+.beam-flow-delayed {
+  animation: beamFlow 2.6s linear 1.3s infinite;
+}
+
+.marquee-track {
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.typing-dot {
+  animation: typing 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+.drag-active {
+  border-color: var(--ds-primary) !important;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+  animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+.progress-indeterminate {
+  animation: indeterminate 1.4s ease-in-out infinite;
+  width: 28%;
+}
+
+.empty-state-icon {
+  animation: emptyPulse 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 0.04s; }
+.stagger-2 { animation-delay: 0.09s; }
+.stagger-3 { animation-delay: 0.14s; }
+.stagger-4 { animation-delay: 0.19s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Markdown Rendering (AI Chat Bubbles)
+   ========================================================================== */
+.markdown-body ul {
+  list-style-type: disc;
+  margin-left: 1.25rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+  margin-left: 1.25rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.markdown-body li {
+  margin-bottom: 0.2rem;
+}
+.markdown-body pre {
+  background-color: #050811;
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin: 0.6rem 0;
+  overflow-x: auto;
+}
+.markdown-body code {
+  font-family: var(--font-fira-code), "Fira Code", monospace;
+  font-size: 0.85em;
+  background-color: rgba(59, 130, 246, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  color: #38bdf8;
+}
+html.light .markdown-body code {
+  background-color: #e9eef6;
+  color: #1e40af;
+}
+.markdown-body pre code {
+  background-color: transparent;
+  padding: 0;
+  color: #e2e8f0;
+}
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.85em;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--ds-border-strong);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+.markdown-body th {
+  background-color: rgba(15, 23, 42, 0.5);
+  font-weight: 600;
+}
+html.light .markdown-body th {
+  background-color: #f1f5f9;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-weight: 600;
+  color: var(--ds-text);
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+/* ==========================================================================
+   Light Theme Text & Utility Parity Overrides
+   ========================================================================== */
+html.light .text-white { color: #0f172a; }
+html.light .text-slate-100 { color: #0f172a; }
+html.light .text-slate-200 { color: #1e293b; }
+html.light .text-slate-300 { color: #334155; }
+html.light .text-slate-400 { color: #475569; }
+html.light .text-slate-500 { color: #64748b; }
+html.light .bg-dark-bg { background-color: #f4f7fb; }
+html.light .bg-dark-bg\/30 { background-color: rgba(248, 250, 252, 0.72); }
+html.light .bg-dark-bg\/40 { background-color: rgba(248, 250, 252, 0.8); }
+html.light .bg-dark-bg\/50 { background-color: rgba(248, 250, 252, 0.88); }
+html.light .bg-dark-bg\/60 { background-color: rgba(241, 245, 249, 0.92); }
+html.light .bg-dark-bg\/70 { background-color: rgba(255, 255, 255, 0.96); }
+html.light .bg-dark-bg\/85 { background-color: #ffffff; }
+html.light .bg-dark-card { background-color: #ffffff; }
+html.light .bg-dark-card\/50 { background-color: rgba(255, 255, 255, 0.88); }
+html.light .bg-dark-card\/60 { background-color: rgba(255, 255, 255, 0.94); }
+html.light .bg-dark-card\/80 { background-color: #ffffff; }
+html.light .bg-dark-card\/85 { background-color: rgba(255, 255, 255, 0.96); }
+html.light .from-dark-card { --tw-gradient-from: #ffffff; }
+html.light .via-dark-bg { --tw-gradient-via: #f8fafc; }
+html.light .to-dark-card { --tw-gradient-to: #eef2f8; }
+html.light .border-dark-border { border-color: #dbe4f0; }
+html.light .divide-dark-border > * { border-color: #e2e8f0; }
+html.light footer {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: #dbe4f0;
+}
+html.light input[type="text"],
+html.light input[type="email"],
+html.light input[type="password"] {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+/* Keep crisp white text on solid primary/destructive buttons & brand icon */
+html.light .bg-primary.text-white,
+html.light .bg-primary .text-white,
+html.light .bg-red-500.text-white,
+html.light .brand-logo-icon,
+html.light .on-solid-white {
+  color: #ffffff !important;
+}
