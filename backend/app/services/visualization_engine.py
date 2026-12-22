@@ -1,6 +1,9 @@
 import io
+import os
 import matplotlib
 
+# Ensure Matplotlib uses a writable config dir on serverless runtimes (e.g. Vercel)
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
